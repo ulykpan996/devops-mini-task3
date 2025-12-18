@@ -17,7 +17,8 @@ WORKDIR /app
 RUN useradd -m appuser
 USER appuser
 
-COPY --from=build /app/build/libs/*SNAPSHOT.jar app.jar
+# 只拷贝 bootJar（Spring Boot 可运行 jar）
+COPY --from=build /app/build/libs/*SNAPSHOT.jar ./app.jar
 
 EXPOSE 8080
 
