@@ -1,0 +1,22 @@
+- name: Todo App Automation
+  hosts: local
+  gather_facts: no
+
+  tasks:
+    - name: Check Docker installation
+      command: docker --version
+      register: docker_result
+      ignore_errors: yes
+
+    - name: Show Docker version
+      debug:
+        var: docker_result.stdout
+
+    - name: Check kubectl installation
+      command: kubectl version --client
+      register: kubectl_result
+      ignore_errors: yes
+
+    - name: Show kubectl version
+      debug:
+        var: kubectl_result.stdout
